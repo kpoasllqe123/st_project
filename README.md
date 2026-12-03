@@ -70,8 +70,8 @@
 code/main.py 실행. 필요한 라이브러리는 requirements.txt.
 
 ## 배포(선택)
-스트림릿 주소: [https://stproject-w9jhsfgrcwgmdg8qrxffvz.streamlit.app/](https://stproject-w9jhsfgrcwgmdg8qrxffvz.streamlit.app/)
+스트림릿 주소: [https://stproject-w9jhsfgrcwgmdg8qrxffvz.streamlit.app/)
 
 
 ## 포스터 누가 만들것인지. 대표
-여기에 공유 링크 추가: 
+여기에 공유 링크 추가: https://docs.google.com/presentation/d/1osCkhAlQ2JmlJ7C_FiBddaxJk4SSpoTgn41zvhTaakY/edit?hl=ko&pli=1&slide=id.h70c84267e04f7c78_0_43#slide=id.h70c84267e04f7c78_0_43
