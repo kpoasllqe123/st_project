@@ -96,7 +96,18 @@ def main():
         st.plotly_chart(px.box(d,y=col,points='all',hover_name='팀명',title=f'{col} 상자그림'),use_container_width=True)
         st.plotly_chart(px.histogram(d,x=col,nbins=8,title=f'{col} 분포',labels={'count':'팀 수'}).update_yaxes(title='팀 수'),use_container_width=True)
         st.dataframe(d.select_dtypes(include='number').describe(),use_container_width=True)
-        if '경기' in d: st.write('경기 수 분포:',d['경기'].value_counts().to_dict())
+        if '경기' in d:
+            st.subheader('경기 수 분포')
+            counts = d['경기'].value_counts(dropna=False)
+            if len(counts) == 1 and pd.notna(counts.index[0]):
+                a, b = st.columns(2)
+                a.metric('팀별 경기 수', f'{counts.index[0]}경기')
+                b.metric('해당 구단 수', f'{int(counts.iloc[0])}개')
+                st.info('모든 구단의 경기 수가 동일합니다.')
+            else:
+                distribution = counts.rename('구단 수').rename_axis('경기 수').reset_index()
+                st.dataframe(distribution, hide_index=True, use_container_width=True)
+                st.caption('경기 수가 다르거나 누락된 경우 누적 안타 수 비교에 주의하세요.')
         return
     if not good:
         st.error('데이터 오류 또는 중복 팀이 있습니다. 1번 메뉴에서 확인하세요.'); st.stop()
